@@ -1,0 +1,42 @@
+.drone-intro{position:relative;background:#e6e8e8;color:#102b3b;isolation:isolate}
+.drone-stage{position:relative;height:max(640px,90svh);overflow:hidden;background:#e6e8e8}
+.drone-media{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#e6e8e8}
+.drone-film{position:absolute;inset:0;container-type:size;display:grid;place-items:center}
+/* Fade the poster and both playback directions as one image, including during a switch. */
+.drone-picture{position:relative;width:100%;height:100%;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.drone-poster,:is(.drone-video,.drone-reverse){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drone-poster img{width:100%;height:100%;object-fit:cover;display:block}
+:is(.drone-video,.drone-reverse){opacity:0}.drone-intro.has-frame :is(.drone-video,.drone-reverse){opacity:1}
+.drone-copy{position:absolute;bottom:12%;left:clamp(20px,4vw,76px);right:clamp(20px,4vw,76px);max-width:510px;pointer-events:none}
+.drone-copy h1{font:600 clamp(32px,3.2vw,56px)/1.06 Arial,Helvetica,sans-serif;letter-spacing:-.045em;margin:0 0 18px;text-wrap:balance}
+.drone-copy p{font-size:16px;line-height:1.6;max-width:36ch;margin:0}
+.drone-skip{position:absolute;right:clamp(20px,4vw,76px);bottom:40px;color:inherit;font-size:14px;line-height:1.5;min-height:44px;display:flex;align-items:center;text-underline-offset:5px}
+.drone-scroll{display:none;position:absolute;left:clamp(20px,4vw,76px);bottom:40px;margin:0;font-size:12px;line-height:44px}
+.drone-scroll::before{content:"";display:inline-block;width:1px;height:26px;background:currentColor;vertical-align:middle;margin-right:12px}
+.drone-intro.is-enhanced{height:calc(var(--drone-height) + var(--drone-travel));margin-bottom:calc(-1 * var(--drone-height))}
+.is-enhanced .drone-stage{position:sticky;top:0;height:var(--drone-height);background:var(--atlas-bg)}
+.is-enhanced .drone-stage,.is-enhanced .drone-media{perspective:1500px}
+.is-enhanced .drone-film{inset:-3%;transform:translate3d(var(--drone-x,0px),var(--drone-y,0px),var(--drone-z,0px)) rotateX(var(--drone-rx,0deg)) rotateY(var(--drone-ry,0deg));transition:transform 450ms cubic-bezier(.2,0,0,1)}
+.is-enhanced.depth-settled :is(.drone-film,.drone-copy){transition:none}
+.is-enhanced .drone-scroll{display:block;opacity:var(--drone-copy,1)}
+.is-enhanced .drone-copy{opacity:var(--drone-copy,1);transform:translate3d(var(--drone-cx,0px),calc((1 - var(--drone-copy,1)) * -12px + var(--drone-cy,0px)),calc(var(--drone-depth,0) * 32px));transition:transform 450ms cubic-bezier(.2,0,0,1)}
+.is-enhanced .drone-skip{color:var(--drone-link,#102b3b)}
+.drone-intro + .geographic-highlights{position:relative;background:var(--atlas-bg)}
+.drone-intro.is-enhanced + .geographic-highlights{opacity:0;transition:opacity 240ms ease-out}
+.drone-intro.is-enhanced.projects-visible{background:var(--atlas-bg)}
+.drone-intro.is-enhanced.projects-visible + .geographic-highlights{opacity:1}
+.drone-intro.is-enhanced .drone-media{transition:opacity 240ms ease-out}
+.drone-intro.is-enhanced.projects-visible .drone-media{opacity:0}
+@media(max-aspect-ratio:1/1){.drone-poster,:is(.drone-video,.drone-reverse),.drone-poster img{object-fit:contain}}
+@media(max-aspect-ratio:1/1),(max-width:767px),(max-width:1023px) and (max-height:500px){
+ .is-enhanced .drone-film{inset:auto;left:50%;top:50%;width:min(calc(100% - 32px),calc((var(--drone-height,100svh) - 32px) * 1.77778));height:auto;aspect-ratio:16/9;transform:translate(-50%,-50%) translate3d(var(--drone-x,0px),var(--drone-y,0px),var(--drone-z,0px)) rotateX(var(--drone-rx,0deg)) rotateY(var(--drone-ry,0deg))}
+ .drone-picture{width:min(100cqw,177.7778cqh);height:auto;aspect-ratio:16/9}
+}
+@media(max-width:767px),(max-width:1023px) and (max-height:500px){
+ .drone-stage{height:max(590px,90svh)}
+ .drone-poster,:is(.drone-video,.drone-reverse),.drone-poster img{object-fit:contain}
+ .drone-copy{bottom:14%;max-width:330px}.drone-copy h1{font-size:clamp(29px,7.8vw,38px);max-width:14ch}.drone-copy p{font-size:15px;max-width:32ch}
+ .drone-skip,.drone-scroll{bottom:20px}
+}
+@media(max-height:500px) and (max-width:1023px){.drone-copy{bottom:20%;max-width:280px}.drone-copy h1{font-size:27px}.drone-copy p{font-size:13px}.drone-scroll{display:none!important}.drone-skip{bottom:12px}.drone-stage{height:420px}}
+@media(prefers-reduced-motion:reduce){.drone-intro .drone-stage{position:relative}.drone-scroll{display:none!important}}

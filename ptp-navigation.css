@@ -1,0 +1,30 @@
+:root{--ptp-nav-bg:#061d31;--ptp-nav-fg:#f3f6f7;--ptp-nav-accent:#65d1e3;--ptp-nav-glow:#a8dfff;--ptp-nav-size:60px}
+@media(min-width:768px) and (max-width:1199px){:root{--ptp-nav-size:52px}}
+@media(max-width:767px),(max-width:1023px) and (max-height:500px){:root{--ptp-nav-size:48px}}
+/* The authentic segmented SVG is the only visible border. */
+body button.ptp-nav-button.ptp-nav-button{position:relative;display:grid;place-items:center;width:var(--ptp-nav-size);height:var(--ptp-nav-size);min-width:44px;min-height:44px;flex:0 0 var(--ptp-nav-size);padding:0;border:0;border-radius:50%;background:var(--ptp-nav-bg);color:var(--ptp-nav-fg);box-shadow:none;overflow:visible;cursor:pointer;touch-action:manipulation;isolation:isolate;transition:transform 220ms cubic-bezier(.22,1,.36,1)}
+body button.ptp-nav-button::before{content:'';position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,#234b65,transparent 72%);opacity:0;transition:opacity 200ms cubic-bezier(.22,1,.36,1);pointer-events:none}
+body button.ptp-nav-button::after{content:none}
+.ptp-nav-logo{position:relative;display:block;width:100%;height:100%;overflow:visible;pointer-events:none;color:var(--ptp-nav-fg)}
+.ptp-nav-ring path:not(.ptp-nav-glow){opacity:.88;transition:opacity 200ms cubic-bezier(.22,1,.36,1)}
+.ptp-nav-logo .ptp-nav-glow{opacity:0;filter:drop-shadow(0 0 34px #55b4ffb3) drop-shadow(0 0 12px var(--ptp-nav-glow));transition:opacity 200ms cubic-bezier(.22,1,.36,1)}
+.ptp-nav-ring{transform-box:view-box;transform-origin:0 0;transition:transform 250ms cubic-bezier(.22,1,.36,1)}
+.ptp-nav-arrow{transition:transform 220ms cubic-bezier(.22,1,.36,1)}
+.ptp-nav-replacement,.ptp-nav-streaks{opacity:0}
+.ptp-nav-streaks{transform-origin:center}
+body button.ptp-nav-button:focus-visible{outline:2px solid var(--ptp-nav-accent);outline-offset:4px}
+body button.ptp-nav-button:disabled{opacity:.38;cursor:default}
+body button.ptp-nav-button:not(:disabled):active{transform:scale(.97);transition-duration:90ms}
+@media(hover:hover) and (pointer:fine){
+ body button.ptp-nav-button:not(:disabled):hover{background:var(--ptp-nav-bg);color:var(--ptp-nav-fg);transform:scale(1.04)}
+ body button.ptp-nav-button:not(:disabled):not(.has-launched):hover::before{opacity:1}
+ .ptp-nav-button:not(:disabled):not(.has-launched):hover .ptp-nav-ring path{opacity:1}
+ .ptp-nav-button:not(:disabled):not(.is-launching):not(.has-launched):hover .ptp-nav-arrow{transform:translateX(calc(var(--nav-direction) * 64px))}
+ .ptp-nav-button:not(:disabled):not(.is-launching):not(.has-launched):hover .ptp-nav-ring{transform:rotate(calc(var(--nav-direction) * 18deg))}
+ body button.ptp-nav-button:not(:disabled):hover:active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){
+ body button.ptp-nav-button,.ptp-nav-arrow,.ptp-nav-ring,.ptp-nav-ring path,body button.ptp-nav-button::before{transition:none!important}
+ body button.ptp-nav-button:not(:disabled),.ptp-nav-button .ptp-nav-arrow,.ptp-nav-button .ptp-nav-ring{transform:none!important}
+ .ptp-nav-streaks{display:none}
+}

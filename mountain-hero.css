@@ -1,0 +1,36 @@
+/* One photograph, two aligned layers: the ridge masks the headline. */
+.mountain-intro-media .mountain-initial-photo{opacity:0}
+.mountain-hero[data-reveal-endpoint="initial"] .mountain-initial-photo{opacity:1}
+.mountain-intro-reveal{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.mountain-wire-reveal{opacity:0;pointer-events:none}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.mountain-wire-reveal{display:none}}
+.corporate-hero.mountain-hero{min-height:0;height:clamp(570px,53vw,810px);background:#092344;perspective:1200px;overflow:hidden;isolation:isolate}
+.mountain-hero::before{display:none}
+.mountain-scroll{position:absolute;inset:-2%;perspective:1200px;transform-origin:50% 55%;pointer-events:none}
+.mountain-view{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 55%;will-change:transform}
+.mountain-title{font:400 160px Georgia,'Times New Roman',serif;letter-spacing:-6px;fill:#f4f5ed;text-anchor:middle}
+.mountain-title .mountain-title-second{font-size:138px;letter-spacing:-4px}
+.mountain-title-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mountain-light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 88% 42%,#65d1e322,transparent 34%);mix-blend-mode:screen;opacity:.6}
+.mountain-hero .corporate-copy{position:absolute;left:0;bottom:0;z-index:2;width:100%;max-width:none;padding:40px var(--gutter) 114px;pointer-events:none;background:linear-gradient(0deg,#061a39d6,transparent 96%)}
+.mountain-hero .corporate-copy>*{pointer-events:auto;width:fit-content;max-width:440px}
+.mountain-hero .hero-kicker{font-size:10px;letter-spacing:.2em;margin:0 0 12px;color:#d6e4ef}
+.mountain-hero .corporate-copy .hero-promise{font:400 27px/1.18 Georgia,serif;max-width:20ch;margin:0 0 14px;color:#fff}
+.mountain-hero .corporate-copy .hero-description{font:14px/1.6 Arial,sans-serif;margin:0 0 20px;max-width:37ch;color:#e1eaf2}
+.mountain-hero .button{padding:14px 21px;min-height:46px}
+@media(max-width:1050px) and (min-width:701px){.mountain-hero .corporate-copy{padding-bottom:100px}.mountain-hero .corporate-copy .hero-description{max-width:32ch}.mountain-hero .corporate-copy .hero-promise{font-size:24px}}
+@media(max-width:700px){
+ .corporate-hero.mountain-hero{height:auto;min-height:0;padding-top:263px;background:#071a37}
+ .mountain-scroll{inset:-8px -8px auto;height:280px}
+ .mountain-view{transform-origin:50% 45%}
+ .mountain-title{font-size:165px;letter-spacing:-5px}
+ .mountain-title .mountain-title-second{font-size:145px}
+ .mountain-light{height:263px}
+ .mountain-hero .corporate-copy{position:relative;padding:25px 22px 92px;background:linear-gradient(#071a37e6,#071a37);margin-top:-2px}
+ .mountain-hero .corporate-copy::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:60px;background:linear-gradient(transparent,#071a37e6);pointer-events:none}
+ .mountain-hero .corporate-copy .hero-promise{font-size:26px;max-width:23ch;margin-bottom:12px}
+ .mountain-hero .corporate-copy .hero-description{font-size:14px;max-width:36ch;margin-bottom:22px}
+ .mountain-hero .hero-kicker{font-size:9px}
+}
+@media(max-width:360px){.corporate-hero.mountain-hero{padding-top:243px}.mountain-scroll{height:260px}.mountain-light{height:243px}}
+@media(prefers-reduced-motion:reduce){.mountain-view,.mountain-scroll,.mountain-title{transform:none!important;will-change:auto}.mountain-light{opacity:.6}}

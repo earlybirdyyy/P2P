@@ -1,0 +1,10 @@
+/* Keep supplied photographs complete, with responsive sources and reserved space. */
+.company-photo{margin:28px 0;min-width:0}
+.company-photo img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#e8eff1}
+.company-photo figcaption{font:14px/1.6 Arial,Helvetica,sans-serif;color:inherit;padding-top:12px;overflow-wrap:anywhere}
+.company-photo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px;margin-block:28px}
+.company-photo-grid .company-photo{margin:0}
+.about-team-copy .about-crew-photo{margin:32px 0 0}
+.about-crew-photo img{max-height:380px}
+.fieldwork-strip .fieldwork-photo img,.fieldwork-strip .fieldwork-photo:first-child img{aspect-ratio:auto;max-height:68svh;object-fit:contain;object-position:center;background:#e8eff1;transform:none}
+@media(max-width:639px){.company-photo-grid{grid-template-columns:minmax(0,1fr);gap:24px}.company-photo img{max-height:460px}}

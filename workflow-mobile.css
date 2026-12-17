@@ -1,0 +1,33 @@
+/* Compact process uses one bounded stage; without JS the original steps remain readable. */
+.workflow-film-screen .workflow-video-reverse { display:none; }
+@media (max-width:767px), (max-width:1023px) and (max-height:500px) {
+  .home-content .workflow-compact { display:block; position:relative; scroll-margin-top:var(--workflow-top,24px); }
+  .home-content .workflow-stage { position:sticky; top:var(--workflow-top,24px); display:grid; grid-template-columns:minmax(0,1fr); gap:18px; align-items:start; background:#081c34; }
+  .home-content .workflow-stage .workflow-film { display:block; position:relative; top:auto; margin:0!important; width:100%; box-shadow:none; z-index:auto; }
+  .home-content .workflow-stage .workflow-film-screen { aspect-ratio:16/9; }
+  .workflow-film-screen .workflow-video-reverse { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; pointer-events:none; }
+  .workflow-film.has-frame.is-reversing .workflow-video-reverse { opacity:1; }
+  .home-content .workflow-stage .workflow-film figcaption { min-height:40px; padding:10px 14px; }
+  .home-content .workflow-stage .workflow-steps { display:grid; grid-template-columns:minmax(0,1fr); min-width:0; margin:0; }
+  .home-content.hp-motion .workflow-stage .workflow-step,
+  .home-content .workflow-stage .workflow-step { display:grid; grid-template-columns:25px minmax(0,1fr); grid-area:1/1; min-height:0; padding:0 0 12px; border:0; gap:16px; visibility:hidden; pointer-events:none; }
+  .home-content .workflow-stage .workflow-step.is-current { visibility:visible; pointer-events:auto; }
+  .home-content .workflow-stage .workflow-mobile-art { display:none; }
+  .home-content .workflow-stage .workflow-step h3 { font-size:34px; }
+  .home-content .workflow-stage .workflow-subtitle { margin:12px 0 10px; }
+  .home-content .workflow-stage .workflow-step p { max-width:100%; font-size:14px; }
+  .home-content .workflow-static { display:block; height:auto!important; }
+  .home-content .workflow-static .workflow-film { display:block; position:relative; top:auto; margin:0 0 24px!important; box-shadow:none; }
+  .home-content.hp-motion .workflow-static .workflow-step { display:grid; grid-template-columns:25px minmax(0,1fr); min-height:0; padding:28px 0 38px; }
+  .home-content .workflow-static .workflow-mobile-art { display:none; }
+}
+@media (max-width:1023px) and (max-height:500px) and (orientation:landscape) {
+  .home-content .workflow-stage { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:center; }
+  .home-content .workflow-stage .workflow-step h3 { font-size:30px; }
+  .home-content .workflow-stage .workflow-subtitle { margin:10px 0 8px; }
+}
+/* Static media errors and reduced motion also need the full copy on desktop. */
+.home-content .workflow-static .workflow-film { position:relative; top:auto; }
+.home-content.hp-motion .workflow-static .workflow-step { min-height:0; }
+.home-content .workflow-static .workflow-video { opacity:0; }
+.home-content .workflow-static .workflow-film-poster { opacity:1; }

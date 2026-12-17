@@ -1,0 +1,24 @@
+/* Local, OFL-licensed Latin fonts for English and Tagalog. */
+@font-face{font-family:'Libre Baskerville';src:url('assets/fonts/libre-baskerville/latin-600.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:Montserrat;src:url('assets/fonts/montserrat/latin-normal.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+@font-face{font-family:'Source Sans 3';src:url('assets/fonts/source-sans-3/latin-normal.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:'Source Sans 3';src:url('assets/fonts/source-sans-3/latin-italic.woff2') format('woff2');font-style:italic;font-weight:400 700;font-display:swap}
+:root{--font-display:'Libre Baskerville',Georgia,serif;--font-navigation:Montserrat,Arial,sans-serif;--font-heading:var(--font-display);--font-heading-weight:600;--font-heading-spacing:-.025em;--font-heading-line-height:1.12;--font-body:'Source Sans 3',Arial,sans-serif}
+/* One font-role boundary supersedes the legacy page-specific font shorthands. */
+body{font-family:var(--font-body)!important}
+body :where(*){font-family:inherit!important}
+/* Simple selectors also reach the portrait film's SVG use shadow tree. */
+body :is(h1,h2,h3,h4,h5,h6,.hero-promise,.hero-statement,.mountain-title,.field-title,[data-i18n="shared.footer.promise"]),
+.mobile-title-line{
+  font-family:var(--font-heading)!important;
+  font-weight:var(--font-heading-weight)!important;
+  font-style:normal!important;
+}
+body :is(h1,h2,h3,h4,h5,h6,.hero-promise){
+  letter-spacing:var(--font-heading-spacing);
+  line-height:var(--font-heading-line-height);
+}
+
+body :is(.header nav a,.site-menu-toggle,.language-switch button,.hp-eyebrow,.about-eyebrow,.svc-eyebrow,.service-category-label,.service-photo-label){
+  font-family:var(--font-navigation)!important;
+}

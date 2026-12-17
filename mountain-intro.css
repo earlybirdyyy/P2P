@@ -1,0 +1,46 @@
+/* Static hero is the default; extra scroll space exists only after enhancement. */
+.mountain-chapter{position:relative;--intro-header-height:100px;--intro-travel:3}
+.mountain-intro-plane,.mountain-intro-brand{display:none}
+.mountain-intro-enabled .header{position:sticky;top:0;z-index:50}
+.mountain-intro-enabled .skip{z-index:60}
+.mountain-chapter.intro-enabled{height:calc(var(--intro-height) + var(--intro-travel)*100vh)}
+.intro-enabled .corporate-hero.mountain-hero{position:sticky;top:var(--intro-header-height);height:var(--intro-height);min-height:0}
+.intro-enabled .mountain-intro-plane{display:block;position:absolute;inset:-2%;z-index:1;pointer-events:none;background:#092344;transform-origin:68% 60%;transform:perspective(1200px) translate3d(calc(var(--intro-px,0)*5px*var(--intro-depth,1)),calc(var(--intro-py,0)*4px*var(--intro-depth,1)),0) rotateX(calc(var(--intro-py,0)*-.8deg*var(--intro-depth,1))) rotateY(calc(var(--intro-px,0)*.8deg*var(--intro-depth,1))) scale(calc(1 + .015*var(--intro-depth,1)));will-change:transform,opacity}
+.mountain-intro-media{position:absolute;inset:0}
+.mountain-intro-lettering{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden}
+.mountain-intro-media img,.mountain-intro-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.mountain-intro-media video[hidden]{display:none}
+.mountain-intro-media video{opacity:0}
+.mountain-intro-media.video-ready video{opacity:1}
+.mountain-intro-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#06172e44,transparent 65%)}
+@media (min-width:1024px), (min-width:768px) and (min-height:501px){
+ .intro-enabled .mountain-intro-brand{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+}
+.mountain-intro-mark{transform-origin:550px 300px}
+@media(min-aspect-ratio:17/10){
+ .mountain-intro-mark{transform:translateY(12px) scale(.94)}
+}
+@media(max-aspect-ratio:1/1){
+ .mountain-intro-mark{transform:translateX(-90px) scale(.82)}
+}
+.mountain-hero-actions{position:absolute;z-index:4;left:var(--gutter);bottom:64px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mountain-hero-actions .mountain-contact{background:#071a3766;border:1px solid #dce7f488;backdrop-filter:blur(6px)}@media (hover:hover) and (pointer:fine){.mountain-hero-actions .mountain-contact:hover{background:#102d52}}
+.intro-enabled .mountain-hero-actions{bottom:max(38px,calc(var(--intro-height) - 100svh + var(--intro-header-height) + 38px));will-change:opacity}
+.mountain-hero .corporate-copy{padding-bottom:140px}
+.mountain-hero-actions[inert]{pointer-events:none}
+.intro-enabled .mountain-title text{opacity:0;will-change:transform,opacity}
+.intro-enabled .corporate-copy{opacity:0;will-change:transform,opacity;z-index:2}
+.intro-enabled .corporate-copy[inert]{pointer-events:none}
+@media(max-width:700px){
+ .intro-enabled .corporate-hero.mountain-hero{padding-top:263px}
+ .intro-enabled .mountain-intro-plane{inset:-8px -8px auto;height:280px}
+ .mountain-hero-actions{position:relative;left:auto;bottom:auto;margin:0 22px 40px;gap:10px}
+ .mountain-hero-actions .button{padding:13px 16px;gap:15px;font-size:12px}
+ .intro-enabled .mountain-hero-actions{position:absolute;left:22px;right:22px;margin:0}
+ .mountain-hero .corporate-copy{padding-bottom:24px}
+ .intro-enabled .mountain-hero .corporate-copy{padding-bottom:96px}
+}
+@media(max-width:360px){.intro-enabled .corporate-hero.mountain-hero{padding-top:243px}.intro-enabled .mountain-intro-plane{height:260px}}
+@media(max-width:380px){.home-page .header nav{gap:8px;font-size:11px}.home-page .header nav .nav-contact{padding:10px 12px}}
+@media(pointer:coarse),(hover:none){.intro-enabled .mountain-intro-plane{transform:scale(calc(1 + .015*var(--intro-depth,1)))}}
+@media(prefers-reduced-motion:reduce){.mountain-chapter.intro-enabled{height:auto}.intro-enabled .corporate-hero.mountain-hero{position:relative;top:auto;height:auto}.mountain-intro-plane,.mountain-intro-brand{display:none!important}.intro-enabled .mountain-title text,.intro-enabled .corporate-copy,.mountain-hero-actions{opacity:1!important;transform:none!important}}

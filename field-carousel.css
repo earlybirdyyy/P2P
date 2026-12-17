@@ -1,0 +1,38 @@
+.home-content .work-gallery{display:block}
+.field-carousel{display:grid;gap:18px}
+.field-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.field-card{min-width:0;overflow:hidden;border:1px solid #8bb6cf44;border-radius:8px;background:var(--navy-soft)}
+.field-select{display:block;position:relative;width:100%;padding:0;border:0;background:var(--navy-soft);color:var(--paper);cursor:pointer;text-align:left}
+.field-image{display:block;width:100%;height:340px;object-fit:cover;object-position:center;transition:transform .4s cubic-bezier(.2,0,0,1)}
+.field-title{display:block;padding:16px;font-size:18px;font-weight:700;line-height:1.2}
+.field-details{padding:0 16px 18px}
+.field-details p{font-size:13px;line-height:1.5;color:#bdcfd5}
+.field-details a{display:inline-flex;align-items:center;gap:14px;min-height:44px;margin-top:8px;color:var(--accent);font-size:13px;font-weight:700}
+.field-select:focus-visible,.field-details a:focus-visible,.field-controls button:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.field-controls{display:none;align-items:center;justify-content:flex-end;gap:12px}
+.field-controls button{width:48px;height:48px;border:1px solid #80959b;border-radius:50%;background:transparent;color:var(--paper);font-size:22px;cursor:pointer}@media (hover:hover) and (pointer:fine){.field-controls button:hover{background:var(--accent);color:var(--navy)}}
+.field-controls output{min-width:64px;text-align:center;font-size:13px}
+.field-carousel.is-ready .field-controls{display:flex}
+@media(min-width:768px){
+ .field-carousel.is-ready .field-track{display:flex;height:510px}
+ .field-carousel.is-ready .field-card{flex:1;position:relative;transition:flex .45s cubic-bezier(.2,0,0,1),border-color .18s}
+ .field-carousel.is-ready .field-card.is-active{flex:3.4;border-color:var(--accent)}
+ .field-carousel.is-ready .field-select{height:100%}
+ .field-carousel.is-ready .field-image{height:100%;position:absolute;inset:0}
+ .field-carousel.is-ready .field-select:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 28%,#001b28e6);pointer-events:none}
+ .field-carousel.is-ready .field-title{position:absolute;z-index:1;left:0;right:0;bottom:24px;padding:18px;font-size:19px;transition:transform .35s cubic-bezier(.2,0,0,1)}
+ .field-carousel.is-ready .is-active .field-title{transform:translateY(-94px)}
+ .field-carousel.is-ready .field-details{position:absolute;z-index:2;left:0;right:0;bottom:10px;opacity:0;transform:translateY(8px);visibility:hidden;transition:opacity .2s,transform .3s cubic-bezier(.2,0,0,1)}
+ .field-carousel.is-ready .is-active .field-details{opacity:1;transform:none;visibility:visible;transition-delay:.1s}
+ .field-carousel.is-ready .is-active .field-image{transform:scale(1.025)}
+}
+@media(max-width:767px){
+ .field-track{grid-template-columns:1fr}
+ .field-carousel.is-ready .field-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px;overscroll-behavior-x:contain}
+ .field-carousel.is-ready .field-track::-webkit-scrollbar{display:none}
+ .field-carousel.is-ready .field-card{flex:0 0 100%;scroll-snap-align:start}
+ .field-image{height:clamp(190px,42svh,370px)}
+ .field-title{padding:14px 16px 10px}
+ .field-controls{justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){.field-carousel *{transition:none!important;scroll-behavior:auto!important}}

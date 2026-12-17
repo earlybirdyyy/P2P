@@ -1,0 +1,36 @@
+/* A separate portrait composition; desktop keeps its existing film and layout. */
+@media(max-width:767px),(max-width:1023px) and (max-height:500px){
+ .drone-intro{--drone-portrait-top:16px;background:#d4d4d4}
+ .drone-intro .drone-media{background:#d4d4d4}
+ .drone-intro .drone-stage{height:calc(100svh - var(--site-header-height))!important;min-height:calc(560px - var(--site-header-height))}
+ /* Measure the stable viewport even while the static fallback uses normal flow. */
+ .drone-intro .drone-stage::before{content:'';position:absolute;inset:0 auto auto 0;width:0;height:calc(max(560px,100svh) - var(--site-header-height));visibility:hidden;pointer-events:none}
+ .drone-intro .drone-film{inset:var(--drone-portrait-top) 16px 16px;width:auto;height:auto;aspect-ratio:auto;border-radius:0}
+ .drone-intro.is-enhanced .drone-film{transform:translate3d(var(--drone-x,0px),var(--drone-y,0px),var(--drone-z,0px)) rotateX(var(--drone-rx,0deg)) rotateY(var(--drone-ry,0deg))}
+ .drone-intro .drone-picture{width:min(100cqw,56.25cqh);height:auto;aspect-ratio:9/16}
+ .drone-intro :is(:is(.drone-video,.drone-reverse),.drone-poster img){object-fit:contain;border-radius:0}
+ .drone-intro .drone-copy{inset:calc(var(--site-header-height,88px) + 16px) 20px auto;max-width:none}
+ .drone-intro .drone-copy h1{font-size:clamp(28px,7.8vw,34px);max-width:18ch;margin-bottom:12px}
+ .drone-intro .drone-copy p{font-size:14px;line-height:1.5;max-width:34ch}
+ .drone-intro .drone-skip{right:24px;bottom:calc(20px + env(safe-area-inset-bottom,0px));min-height:48px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+ .drone-intro .drone-skip:active{opacity:.7}
+ .drone-intro .drone-scroll{display:none}
+ .drone-intro:not(.is-enhanced) .drone-stage{display:flex;flex-direction:column;height:auto!important;min-height:560px;padding:calc(var(--site-header-height,88px) + 16px) 20px 24px;background:#d4d4d4}
+ .drone-intro:not(.is-enhanced) .drone-copy{position:relative;inset:auto;order:1}
+ .drone-intro:not(.is-enhanced) .drone-media{position:relative;inset:auto;order:2;height:50svh;min-height:220px;margin-top:12px}
+ .drone-intro:not(.is-enhanced) .drone-film{inset:0;transform:none}
+ .drone-intro:not(.is-enhanced) .drone-skip{position:relative;inset:auto;order:3;align-self:flex-end;margin-top:16px}
+}
+@media(max-width:767px) and (max-height:700px){
+ .drone-intro{--drone-portrait-top:136px}
+ .drone-intro .drone-copy{top:calc(var(--site-header-height,88px) + 12px)}
+ .drone-intro .drone-copy h1{font-size:26px;max-width:none;margin-bottom:10px}
+}
+@media(min-width:600px) and (max-width:1023px) and (max-height:500px){
+ .drone-intro{--drone-portrait-top:16px}
+ .drone-intro .drone-stage{min-height:calc(360px - var(--site-header-height))}
+ .drone-intro .drone-stage::before{height:calc(max(360px,100svh) - var(--site-header-height))}
+ .drone-intro .drone-copy{top:calc(var(--site-header-height,88px) + 12px);left:24px;right:auto;width:min(280px,35%)}
+ .drone-intro .drone-copy h1{font-size:26px;max-width:none;margin-bottom:10px}
+ .drone-intro .drone-copy p{font-size:13px;line-height:1.5}
+}

@@ -1,0 +1,45 @@
+/* The supplied portrait film is a separate phone composition; desktop stays untouched. */
+.mobile-mountain-final,.mobile-mountain-title{display:none}
+@media(max-width:767px),(max-width:1023px) and (max-height:500px){
+ .home-page .mountain-chapter.intro-enabled{height:calc(var(--intro-height) * (1 + var(--intro-travel)))}
+ .home-page .corporate-hero.mountain-hero{display:block;height:calc(100svh - var(--site-header-height))!important;min-height:calc(560px - var(--site-header-height));padding:0;background:#061b30;overflow:hidden}
+ .home-page .mountain-scroll,.home-page .intro-enabled .mountain-intro-plane{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none!important}
+ .home-page .mountain-view,.home-page .mountain-intro-lettering,.home-page .mountain-intro-reveal,.home-page .mountain-initial-photo,.home-page .mountain-intro-brand{display:none!important}
+ .home-page .mobile-mountain-final{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+ .home-page .mountain-intro-media img,.home-page .mountain-intro-media video{object-fit:cover;object-position:center bottom}
+ .home-page .mountain-scroll::after,.home-page .mountain-intro-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#061b3073,transparent 48%,transparent 77%,#061b30cc);pointer-events:none}
+ .home-page .mountain-hero .corporate-copy,.home-page .intro-enabled .mountain-hero .corporate-copy{position:absolute;inset:calc(var(--site-header-height,88px) + 20px) 24px auto;width:auto;max-width:34ch;padding:0;margin:0;background:none}
+ .home-page .mountain-hero .corporate-copy .hero-kicker{font-size:9px;line-height:1.5;letter-spacing:.14em;margin-bottom:12px;max-width:28ch}
+ .home-page .mountain-hero .corporate-copy .hero-promise{font-size:clamp(30px,8.5vw,38px);line-height:1.06;margin-bottom:14px;max-width:13ch}
+ .home-page .mountain-hero .corporate-copy .hero-description{font-size:14px;line-height:1.55;max-width:30ch}
+ /* Match the final photograph's cover/bottom projection, so the ridge hides the type. */
+ .home-page .mobile-mountain-title{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+ /* Simple selectors also reach the film layer's SVG use shadow tree. */
+ .mobile-title-line{fill:#f3f6f7;font:750 84px Arial,Helvetica,sans-serif;letter-spacing:-2px;text-anchor:middle;opacity:var(--portrait-headline,0);transform:translateY(calc(var(--portrait-rise,1) * 165px))}
+ .mobile-title-second{font-size:66px;opacity:var(--portrait-second,0);transform:translateY(calc(var(--portrait-second-rise,1) * 165px))}
+ .home-page .mountain-hero .mountain-hero-actions,.home-page .intro-enabled .mountain-hero-actions{position:absolute;inset:auto 24px calc(20px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0}
+ .home-page .mountain-hero .mountain-hero-actions .button{min-height:48px;padding:12px 14px;font-size:14px;line-height:1.4;white-space:normal;overflow-wrap:normal;word-break:normal;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+ .home-page .mountain-hero-actions .button:active{transform:scale(.98)}
+ .home-page .hero-layout-static.mountain-hero{height:auto!important;padding:calc(var(--site-header-height,88px) + 20px) 24px 24px;min-height:560px}
+ .home-page .hero-layout-static.mountain-hero .corporate-copy{position:relative;inset:auto}
+ .home-page .hero-layout-static.mountain-hero .mountain-hero-actions{position:relative;inset:auto;margin-top:28px}
+ .home-page .hero-layout-static .mobile-mountain-title{display:none}
+ .home-page .mountain-hero:not([data-intro=active]):not([data-intro=complete]) .mobile-mountain-title{display:none}
+}
+@media(min-width:600px) and (max-width:1023px) and (max-height:500px){
+ .home-page .corporate-hero.mountain-hero{min-height:calc(360px - var(--site-header-height))}
+ .home-page .mountain-scroll,.home-page .intro-enabled .mountain-intro-plane{inset:calc(var(--site-header-height,88px) + 8px) 54% 12px 16px;width:auto;height:calc(100% - var(--site-header-height,88px) - 20px)}
+ .home-page .mobile-mountain-final,.home-page .mountain-intro-media img,.home-page .mountain-intro-media video{object-fit:contain}
+ .home-page .mountain-hero .corporate-copy,.home-page .intro-enabled .mountain-hero .corporate-copy{left:49%;right:24px;top:calc(var(--site-header-height,88px) + 12px)}
+ .home-page .mobile-mountain-title{left:50%;width:auto;aspect-ratio:9/16;transform:translateX(-50%)}
+ .home-page .mountain-hero .corporate-copy .hero-kicker{display:none}
+ .home-page .mountain-hero .corporate-copy .hero-promise{font-size:28px;margin-bottom:10px}
+ .home-page .mountain-hero .corporate-copy .hero-description{font-size:13px;line-height:1.45}
+ .home-page .mountain-hero .mountain-hero-actions,.home-page .intro-enabled .mountain-hero-actions{left:49%;bottom:16px;gap:8px}
+ .home-page .mountain-hero .mountain-hero-actions .button{min-height:44px;font-size:13px;padding:10px 12px}
+}
+@media(max-width:360px){
+ .home-page .mountain-hero .mountain-hero-actions{grid-template-columns:minmax(0,1fr)}
+ .home-page .mountain-hero .mountain-hero-actions .button{font-size:13px;padding-inline:10px;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.home-page .mobile-title-line{transform:none}}

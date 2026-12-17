@@ -1,0 +1,15 @@
+Philippine administrative boundaries: National Mapping and Resource Information Authority (NAMRIA) and Philippine Statistics Authority (PSA), through OCHA Philippines / Humanitarian Data Exchange Common Operational Datasets (COD-AB).
+Underlying boundaries: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO).
+https://creativecommons.org/licenses/by/3.0/igo/
+https://data.humdata.org/dataset/cod-ab-phl
+
+Derived GeoJSON maps: James Faeldon, philippines-json-maps v1.1.1, MIT license; the underlying boundary license above continues to apply.
+https://github.com/faeldon/philippines-json-maps/releases/tag/v1.1.1
+PSGC-matched source: faeldon/philippines-psgc-shapefiles v1.0.1.
+PSGC names and codes: Philippine Statistics Authority, Philippine Standard Geographic Code, as of 30 September 2026.
+https://psa.gov.ph/classification/psgc
+
+Point to Point adaptations: selected Bicol subsets, coordinates rounded to six decimals, normalized properties, offline JavaScript packaging, and approximate interior barangay reference points. These reference points indicate a barangay only. They are not project, property, parcel, survey, cadastral or legal boundary locations. Exact project coordinates remain unpublished and unverified.
+No endorsement by NAMRIA, PSA, OCHA or the map maintainer is implied.
+
+The locally bundled sources retain source geometry snapshots, source READMEs, the MIT notice, the CC BY 3.0 IGO legal text and SHA-256 checksums in provenance.json.

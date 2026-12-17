@@ -1,0 +1,64 @@
+@font-face {
+  font-family: "VisionDemo";
+  src: url("./fonts/VisionDemo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "VisionDemo";
+  src: url("./fonts/VisionDemo-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Primitive */
+  --color-survey-navy: #0B1238;
+  --color-datum-navy: #151E4C;
+  --color-bearing-blue: #2D5FB8;
+  --color-sky-survey: #8AADE5;
+  --color-topo-sand: #77745E;
+  --color-instrument-white: #F7F8FA;
+  --color-plot-gray: #DDE3EA;
+  --color-ink: #111827;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Semantic */
+  --color-background: var(--color-survey-navy);
+  --color-surface: var(--color-datum-navy);
+  --color-primary: var(--color-bearing-blue);
+  --color-accent: var(--color-sky-survey);
+  --color-text: var(--color-instrument-white);
+  --color-text-on-light: var(--color-ink);
+  --color-border: var(--color-plot-gray);
+  --font-heading: "VisionDemo", "Arial Narrow", Arial, sans-serif;
+  --font-body: Inter, "Segoe UI", Arial, sans-serif;
+  --motion-fast: 160ms;
+  --motion-normal: 280ms;
+  --motion-slow: 700ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Component */
+  --button-primary-bg: var(--color-primary);
+  --button-primary-fg: var(--color-text);
+  --button-radius: var(--radius-pill);
+  --card-bg: var(--color-surface);
+  --card-radius: var(--radius-lg);
+  --contour-stroke: var(--color-topo-sand);
+  --contour-opacity: 0.2;
+}
